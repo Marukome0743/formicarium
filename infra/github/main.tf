@@ -18,6 +18,15 @@ resource "github_repository" "this" {
   delete_branch_on_merge      = true
   web_commit_signoff_required = true
   archived                    = false
+  security_and_analysis {
+    secret_scanning {
+      status = "enabled"
+    }
+    secret_scanning_push_protection {
+      status = "enabled"
+    }
+  }
+
   lifecycle {
     prevent_destroy = true
     # Pages is managed by github_repository_pages below (the `pages` block of
@@ -25,6 +34,12 @@ resource "github_repository" "this" {
     ignore_changes = [pages]
   }
 }
+
+resource "github_repository_dependabot_security_updates" "this" {
+  repository = github_repository.this.name
+  enabled    = true
+}
+
 # Showcase site: Pages is built and deployed by showcase-site.yml.
 resource "github_repository_pages" "this" {
   repository = github_repository.this.name
