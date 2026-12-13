@@ -8,12 +8,7 @@ import {
 } from './model-error.ts';
 
 export type EnvironmentId =
-  | 'node'
-  | 'chromium'
-  | 'firefox'
-  | 'webkit'
-  | 'safari'
-  | 'host';
+  'node' | 'chromium' | 'firefox' | 'webkit' | 'safari' | 'host';
 export type CheckStatus = 'passed' | 'failed' | 'unverified';
 /** CheckRow: logSha256 is the SHA256 of the check record file. */
 export interface CheckRow {
