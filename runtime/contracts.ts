@@ -31,8 +31,7 @@ export interface CoreFileSystem {
   dispose(): Promise<void>;
 }
 export type CoreExit =
-  | { kind: 'exited'; code: number }
-  | { kind: 'signaled'; signal: number };
+  { kind: 'exited'; code: number } | { kind: 'signaled'; signal: number };
 export interface CoreGuest {
   stdin: WritableStream<Uint8Array>;
   stdout: ReadableStream<Uint8Array>;
