@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import test from 'node:test';
 import { SITE_ROOT } from '../../scripts/common.ts';
@@ -117,17 +118,25 @@ async function inputs() {
 
 test('THIRD_PARTY_NOTICES holds formicarium, the guests and every site package', async () => {
   const root = await inputs();
+  const coiDir = join(
+    SITE_ROOT,
+    'node_modules',
+    '@aletheia-works',
+    'coi-serviceworker',
+  );
+  // The installed version, so a Dependabot bump does not need a test edit.
+  const coiVersion = JSON.parse(
+    await readFile(join(coiDir, 'package.json'), 'utf8'),
+  ).version;
   const { text, packages } = await buildNotices({
     modules: [join(root, 'node_modules/@xterm/xterm/lib/xterm.mjs')],
-    copiedPackages: [
-      join(SITE_ROOT, 'node_modules', '@aletheia-works', 'coi-serviceworker'),
-    ],
+    copiedPackages: [coiDir],
     formicariumDir: join(root, 'formicarium'),
     candidateSiteDir: join(root, 'candidate', 'site'),
   });
   assert.deepEqual(
     packages.map((item) => `${item.name}@${item.version}`),
-    ['@aletheia-works/coi-serviceworker@0.2.0', '@xterm/xterm@6.0.0'],
+    [`@aletheia-works/coi-serviceworker@${coiVersion}`, '@xterm/xterm@6.0.0'],
   );
   for (const expected of [
     'Apache License 2.0',
@@ -135,7 +144,7 @@ test('THIRD_PARTY_NOTICES holds formicarium, the guests and every site package',
     '# Showcase guest notices',
     'MIT aube',
     'MIT xterm',
-    '### @aletheia-works/coi-serviceworker 0.2.0 (Apache-2.0)',
+    `### @aletheia-works/coi-serviceworker ${coiVersion} (Apache-2.0)`,
   ])
     assert.ok(text.includes(expected), expected);
   assert.ok(text.endsWith('\n'));
