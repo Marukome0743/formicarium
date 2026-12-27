@@ -2,7 +2,8 @@
   # Daily: Dependabot's default cooldown already waits three days after a
   # release, so a weekly run left a new version out for up to ten days.
   version: 2,
-  'updates': [
+  'updates':
+    [
       {
         'package-ecosystem': 'bun',
         'directory': '/',
