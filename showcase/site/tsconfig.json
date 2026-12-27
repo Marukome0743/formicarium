@@ -12,11 +12,14 @@
     "skipLibCheck": true,
     "noEmit": true
   },
+  "contentMappers": [
+    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
+  ],
   "include": [
     ".astro/types.d.ts",
     "src/**/*",
     "scripts/**/*.ts",
     "tests/**/*.ts"
   ],
-  "exclude": ["dist", "node_modules", ".work", "tooling"]
+  "exclude": ["dist", "node_modules", ".work"]
 }

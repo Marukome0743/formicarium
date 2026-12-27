@@ -205,13 +205,11 @@ jobs:
         run: bun node_modules/@biomejs/biome/bin/biome check showcase/site biome.json
       - name: Public import boundary (showcase rules with the site rules)
         run: bun showcase/scripts/boundary.ts | tee showcase/site/.work/logs/boundary.txt
-      - name: Type check (tsc and astro check)
+      - name: Type check (tsc, .astro files included)
         working-directory: showcase/site
         run: |
           bun node_modules/astro/bin/astro.mjs sync
-          bun node_modules/typescript/bin/tsc -p tsconfig.json
-          (cd tooling/astro-check && bun install --frozen-lockfile --ignore-scripts)
-          bun tooling/astro-check/node_modules/@astrojs/check/bin/astro-check.js --root .
+          bun node_modules/typescript/bin/tsc -p tsconfig.json --runExternalCode
       - name: Unit tests (lcov for the coverage job)
         run: |
           mkdir -p showcase/site/.work/coverage
