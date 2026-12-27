@@ -55,7 +55,6 @@ dist-ssr
 /showcase/site/public/catalog.json
 /showcase/site/public/NOTICES.md
 /showcase/site/public/coi-serviceworker.js
-/showcase/site/tooling/astro-check/node_modules/
 
 # formicarium build outputs
 dist/

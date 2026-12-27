@@ -21,24 +21,6 @@
         'commit-message': { 'prefix': 'chore(deps)' },
         'open-pull-requests-limit': 5,
       },
-      # astro check runs in its own install because @astrojs/check accepts only
-      # TypeScript 5 and 6; ignore TypeScript majors until its peer range moves.
-      {
-        'package-ecosystem': 'bun',
-        'directory': '/showcase/site/tooling/astro-check',
-        'schedule':
-          { 'interval': 'daily', 'time': '05:00', 'timezone': 'Asia/Tokyo' },
-        'labels': ['dependencies'],
-        'commit-message': { 'prefix': 'chore(deps)' },
-        'open-pull-requests-limit': 5,
-        'ignore':
-          [
-            {
-              'dependency-name': 'typescript',
-              'update-types': ['version-update:semver-major'],
-            },
-          ],
-      },
       {
         'package-ecosystem': 'github-actions',
         'directory': '/',
